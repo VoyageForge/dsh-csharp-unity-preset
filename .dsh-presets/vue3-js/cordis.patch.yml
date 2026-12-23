@@ -4,7 +4,7 @@
       config:
         id: vue3-js
         name: "Vue 3 开发 (JavaScript)"
-        description: "面向 Vue 3 + 纯 JavaScript 的编码 Agent：内置六份 Skill —— 组件与代码设计、JavaScript 编码规范（含官方样式指南 A/B/C/D 优先级与 ESLint/Prettier 配置）、脚本拆分时机（util / composable / store / api 的决策表）、按需加载与代码分割（路由懒加载、defineAsyncComponent、组件库按需引入）、代码审查清单、Vitest 测试规范。硬性约束：一组件一文件、只用组合式 API、禁止 TypeScript 语法、首屏包体积最小化。其余能力与 standard 一致（文件编辑、Shell、检索、计划、目标、子代理、工作流）。"
+        description: "面向 Vue 3 + 纯 JavaScript 的编码 Agent：内置六份 Skill —— 组件与代码设计、JavaScript 编码规范（含官方样式指南 A/B/C/D 优先级与 ESLint/Prettier 配置）、脚本拆分时机（util / composable / store / api 的决策表）、按需加载与代码分割（路由懒加载、defineAsyncComponent、组件库按需引入）、代码审查清单、Vitest 测试规范。硬性约束：一组件一文件、只用组合式 API、禁止 TypeScript 语法、首屏包体积最小化。其余能力与 standard 一致（文件编辑、Shell、检索、计划、目标、子代理）。"
         order: 12
         plugins:
           - id: persona
@@ -114,8 +114,6 @@
           - id: delegation
             name: cordis:group
             group: true
-            isolate:
-              workflowEngine: true
             config:
               - id: tool-subagent-control
                 name: '@deepseek-ai/dsh-tool-subagent-control'
@@ -125,15 +123,14 @@
                 config:
                   provider: spawn
                   toolName: subagent
-                  modelSelectionSettings: true
-                  backgroundMode: continuable
+                  modelSelection: true
+                  modelDiscovery: true
 
               - id: tool-subagent-fork
                 name: '@deepseek-ai/dsh-tool-subagent'
                 config:
                   provider: fork
                   toolName: subagent_fork
-                  backgroundMode: continuable
 
               - id: tool-subagent-codex
                 name: '@deepseek-ai/dsh-tool-subagent'
@@ -141,7 +138,6 @@
                 config:
                   provider: codex
                   toolName: subagent_codex
-                  backgroundMode: one-shot
                   maxDepth: provider-managed
 
               - id: tool-subagent-claude-code
@@ -150,23 +146,7 @@
                 config:
                   provider: claude-code
                   toolName: subagent_claude_code
-                  backgroundMode: one-shot
                   maxDepth: provider-managed
-
-              - id: workflow-ptc
-                name: '@deepseek-ai/dsh-workflow-ptc'
-                config:
-                  provider: spawn
-
-              - id: tool-workflow
-                name: '@deepseek-ai/dsh-tool-workflow'
-
-              - id: tool-ralph
-                name: '@deepseek-ai/dsh-tool-ralph'
-                disabled: true
-                config:
-                  subagentProvider: spawn
-                  maxRounds: 64
 
 
           - id: tool-ask-user

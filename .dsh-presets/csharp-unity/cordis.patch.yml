@@ -4,7 +4,7 @@
       config:
         id: csharp-unity
         name: "C# Unity 开发"
-        description: "面向 Unity 引擎的 C# 编码 Agent：内置 Unity C# 编码规范、编译修复、场景操作、测试运行与项目初始化五份 Skill，其余能力与 standard 一致（文件编辑、Shell、检索、计划、目标、子代理、工作流）。"
+        description: "面向 Unity 引擎的 C# 编码 Agent：内置 Unity C# 编码规范、编译修复、场景操作、测试运行与项目初始化五份 Skill，其余能力与 standard 一致（文件编辑、Shell、检索、计划、目标、子代理）。"
         order: 11
         plugins:
           - id: persona
@@ -111,8 +111,6 @@
           - id: delegation
             name: cordis:group
             group: true
-            isolate:
-              workflowEngine: true
             config:
               - id: tool-subagent-control
                 name: '@deepseek-ai/dsh-tool-subagent-control'
@@ -122,15 +120,14 @@
                 config:
                   provider: spawn
                   toolName: subagent
-                  modelSelectionSettings: true
-                  backgroundMode: continuable
+                  modelSelection: true
+                  modelDiscovery: true
 
               - id: tool-subagent-fork
                 name: '@deepseek-ai/dsh-tool-subagent'
                 config:
                   provider: fork
                   toolName: subagent_fork
-                  backgroundMode: continuable
 
               - id: tool-subagent-codex
                 name: '@deepseek-ai/dsh-tool-subagent'
@@ -138,7 +135,6 @@
                 config:
                   provider: codex
                   toolName: subagent_codex
-                  backgroundMode: one-shot
                   maxDepth: provider-managed
 
               - id: tool-subagent-claude-code
@@ -147,23 +143,7 @@
                 config:
                   provider: claude-code
                   toolName: subagent_claude_code
-                  backgroundMode: one-shot
                   maxDepth: provider-managed
-
-              - id: workflow-ptc
-                name: '@deepseek-ai/dsh-workflow-ptc'
-                config:
-                  provider: spawn
-
-              - id: tool-workflow
-                name: '@deepseek-ai/dsh-tool-workflow'
-
-              - id: tool-ralph
-                name: '@deepseek-ai/dsh-tool-ralph'
-                disabled: true
-                config:
-                  subagentProvider: spawn
-                  maxRounds: 64
 
 
           - id: tool-ask-user
